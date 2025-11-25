@@ -1,14 +1,12 @@
-
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:6790';
-const PRODUCTS_ENDPOINT = `${API_URL}/products`;
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:6790";
+const PRODUCTS_ENDPOINT = `${API_URL}/api/products`;
 const IMG_BASE_URL = `${API_URL}/images/`;
-
 
 // append query string, if it exists
 const buildUrlWithQuery = (url, queryParams) => {
   const params = new URLSearchParams(queryParams);
   return `${url}${params.toString()}`;
-}
+};
 
 // handle get requests, parsing the response as JSON
 const handleGet = async (url, queryParams = null) => {
@@ -22,16 +20,16 @@ const handleGet = async (url, queryParams = null) => {
     console.error(`GET request to ${url} failed: ${response.statusText}`);
     throw new Error(`GET request to ${url} failed: ${response.statusText}`);
   }
-}
+};
 
 const handlePost = async (url, body, queryParams = null) => {
   if (queryParams) {
     url = buildUrlWithQuery(url, queryParams);
   }
   const response = await fetch(url, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(body),
   });
@@ -47,9 +45,9 @@ const handlePatch = async (url, body, queryParams = null) => {
     url = buildUrlWithQuery(url, queryParams);
   }
   const response = await fetch(url, {
-    method: 'PATCH',
+    method: "PATCH",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(body),
   });
@@ -60,11 +58,11 @@ const handlePatch = async (url, body, queryParams = null) => {
   }
 };
 
-export { 
+export {
   handleGet,
   handlePost,
   handlePatch,
   API_URL,
-  PRODUCTS_ENDPOINT, 
+  PRODUCTS_ENDPOINT,
   IMG_BASE_URL,
 };
